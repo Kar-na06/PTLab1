@@ -31,8 +31,14 @@ def main():
     students = reader.read(path)
     print("Students: ", students)
 
-    rating = CalcRating(students).calc()
+    calc_rating = CalcRating(students)
+    rating = calc_rating.calc()
     print("Rating: ", rating)
+
+    q1 = calc_rating.first_quartile()
+    low = calc_rating.students_in_first_quartile()
+    print("First quartile (Q1): ", q1)
+    print("Students in first quartile: ", low)
 
 
 if __name__ == "__main__":

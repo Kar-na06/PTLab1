@@ -44,3 +44,17 @@ class TestCalcRating:
             rating_score = rating[student]
             assert pytest.approx(rating_score,
                                  abs=0.001) == input_data[1][student]
+
+    def test_students_in_first_quartile(self) -> None:
+        data: DataType = {
+            "s1": [("m", 50)],
+            "s2": [("m", 60)],
+            "s3": [("m", 70)],
+            "s4": [("m", 80)],
+            "s5": [("m", 90)],
+        }
+        calc_rating = CalcRating(data)
+        calc_rating.calc()
+        # Q1 of [50, 60, 70, 80, 90] == 60
+        assert pytest.approx(calc_rating.first_quartile()) == 60
+        assert set(calc_rating.students_in_first_quartile()) == {"s1", "s2"}
